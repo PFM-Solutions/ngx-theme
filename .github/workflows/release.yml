@@ -21,7 +21,7 @@ jobs:
     steps:
       # Credentials stay persisted: changesets/action pushes the version branch and the release tags.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked]
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
@@ -30,7 +30,7 @@ jobs:
       - run: npm install --global npm@^11.5.1
       # No lifecycle scripts: a compromised dependency must not run with the publishing credentials.
       - run: npm ci --ignore-scripts
-      - uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+      - uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           publish-script: npm run release
           commit-message: 'chore(release): version packages'
